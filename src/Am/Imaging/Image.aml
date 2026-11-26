@@ -115,6 +115,8 @@ namespace Am.Imaging {
             this.palette[index.toUInt()] = color
         }
 
+        // Called from native C (am-gif, am-jpeg, am-png decoders).
+        #nativeEntry
         static fun createIndexed(width: UShort, height: UShort, paletteSize: UShort): Image {
             var img = new Image()
             var pixelCount = width.toUInt() * height.toUInt()
@@ -127,6 +129,8 @@ namespace Am.Imaging {
             return img
         }
 
+        // Called from native C (am-gif, am-jpeg, am-png decoders).
+        #nativeEntry
         static fun createARGB(width: UShort, height: UShort): Image {
             var img = new Image()
             var pixelCount = width.toUInt() * height.toUInt()

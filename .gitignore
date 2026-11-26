@@ -1,2 +1,4 @@
 builds/*
 dependencies/*
+test-builds/*
+builds-v2/*

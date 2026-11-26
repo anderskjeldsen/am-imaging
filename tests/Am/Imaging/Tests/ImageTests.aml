@@ -1,0 +1,50 @@
+namespace Am.Imaging.Tests {
+
+    class ImageTests {
+        import Am.Lang
+        import Am.Imaging
+        import Am.Tests
+
+        test createARGBHasZeroedPixelsOfTheRightSize() {
+            var img = Image.createARGB(4US, 3US)
+            Assert.assertTrue(img.getPixelFormat() == PixelFormat.ARGB)
+            Assert.assertEquals(4, img.getWidth().toInt())
+            Assert.assertEquals(3, img.getHeight().toInt())
+            Assert.assertEquals(12, img.getPixelColors().length().toInt())
+            Assert.assertTrue(img.getPixelColor(3US, 2US) == 0UI)
+        }
+
+        test setPixelColorWritesRowMajor() {
+            var img = Image.createARGB(4US, 3US)
+            img.setPixelColor(1US, 2US, 4278255360UI)
+            Assert.assertTrue(img.getPixelColor(1US, 2US) == 4278255360UI)
+            Assert.assertTrue(img.getPixelColors()[9] == 4278255360UI)
+        }
+
+        test createIndexedHasPaletteAndIndices() {
+            var img = Image.createIndexed(2US, 2US, 16US)
+            Assert.assertTrue(img.getPixelFormat() == PixelFormat.Indexed)
+            Assert.assertEquals(16, img.getPalette().length().toInt())
+            img.setPaletteColor(5UB, 1315870UI)
+            img.setPixelIndex(1US, 1US, 5UB)
+            Assert.assertTrue(img.getPixelIndex(1US, 1US) == 5UB)
+            Assert.assertTrue(img.getPaletteColor(img.getPixelIndex(1US, 1US)) == 1315870UI)
+        }
+
+        test outOfBoundsAndWrongFormatThrow() {
+            var img = Image.createARGB(2US, 2US)
+            var thrown = 0
+            try {
+                img.getPixelColor(2US, 0US)
+            } catch (e: Exception) {
+                thrown++
+            }
+            try {
+                img.getPixelIndices()
+            } catch (e: Exception) {
+                thrown++
+            }
+            Assert.assertEquals(2, thrown)
+        }
+    }
+}
